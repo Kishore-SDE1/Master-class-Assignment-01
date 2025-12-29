@@ -1,0 +1,262 @@
+import json
+import csv
+from functools import reduce
+
+users = [
+    {
+        "name": "Aarav Sharma",
+        "age": 28,
+        "country": "India",
+        "email": "aarav.sharma@example.com",
+        "department": "Engineering",
+        "spent": 850,
+        "active": True
+    },
+    {
+        "name": "Mia Chen",
+        "age": 34,
+        "country": "Canada",
+        "email": "mia.chen@example.com",
+        "department": "Product",
+        "spent": 420,
+        "active": True
+    },
+    {
+        "name": "Diego Ramirez",
+        "age": 41,
+        "country": "Mexico",
+        "email": "diego.ramirez@example.com",
+        "department": "Sales",
+        "spent": 680,
+        "active": False
+    },
+    {
+        "name": "Sofia Patel",
+        "age": 25,
+        "country": "India",
+        "email": "sofia.patel@example.com",
+        "department": "Design",
+        "spent": 550,
+        "active": True
+    },
+    {
+        "name": "Liam O'Connor",
+        "age": 32,
+        "country": "Ireland",
+        "email": "liam.oconnor@example.com",
+        "department": "Marketing",
+        "spent": 310,
+        "active": True
+    },
+    {
+        "name": "Yuki Tanaka",
+        "age": 29,
+        "country": "Japan",
+        "email": "yuki.tanaka@example.com",
+        "department": "Engineering",
+        "spent": 720,
+        "active": True
+    },
+    {
+        "name": "Amara Nkosi",
+        "age": 37,
+        "country": "South Africa",
+        "email": "amara.nkosi@example.com",
+        "department": "Finance",
+        "spent": 490,
+        "active": False
+    }
+]
+
+print("#" * 60)
+print("PYTHON FUNCTIONAL PROGRAMMING & FILE I/O EXAMPLES")
+print("#" * 60)
+
+# 1. sorted() - Sort users by spent amount (descending)
+sorted_by_spent = sorted(users, key=lambda u: u["spent"], reverse=True)
+print("\n1. Users sorted by spent (highest first):")
+for u in sorted_by_spent:
+    print(f"   {u['name']:20} | ${u['spent']}")
+"""
+Expected Output:
+   Aarav Sharma         | $850
+   Yuki Tanaka          | $720
+   Diego Ramirez        | $680
+   Sofia Patel          | $550
+   Amara Nkosi          | $490
+   Mia Chen             | $420
+   Liam O'Connor        | $310
+"""
+
+# 2. map() - Extract all emails
+emails = list(map(lambda u: u["email"], users))
+print("\n2. All emails extracted using map():")
+print(emails)
+"""
+Expected Output:
+['aarav.sharma@example.com', 'mia.chen@example.com', 'diego.ramirez@example.com',
+ 'sofia.patel@example.com', 'liam.oconnor@example.com', 'yuki.tanaka@example.com',
+ 'amara.nkosi@example.com']
+"""
+
+# 3. filter() - Get only active users
+active_users = list(filter(lambda u: u["active"], users))
+print("\n3. Active users (using filter()):")
+for u in active_users:
+    print(f"   {u['name']:20} | {u['country']:10} | {u['department']}")
+"""
+Expected Output:
+   Aarav Sharma         | India      | Engineering
+   Mia Chen             | Canada     | Product
+   Sofia Patel          | India      | Design
+   Liam O'Connor        | Ireland    | Marketing
+   Yuki Tanaka          | Japan      | Engineering
+"""
+
+# 4. reduce() - Calculate total spent by all users
+total_spent = reduce(lambda acc, u: acc + u["spent"], users, 0)
+print("\n4. Total amount spent by all users (using reduce()):")
+print(f"   ${total_spent}")
+"""
+Expected Output:
+   $4020
+"""
+
+# 5. List Comprehension - Names of users from India
+indian_names = [u["name"] for u in users if u["country"] == "India"]
+print("\n5. Names of users from India (list comprehension):")
+print(indian_names)
+"""
+Expected Output:
+['Aarav Sharma', 'Sofia Patel']
+"""
+
+# 6. Dictionary Comprehension - Email to active status mapping
+email_active_map = {u["email"]: u["active"] for u in users}
+print("\n6. Email → Active status dictionary:")
+for email, status in email_active_map.items():
+    print(f"   {email} → {status}")
+"""
+Expected Output (sample lines):
+   aarav.sharma@example.com → True
+   mia.chen@example.com → True
+   diego.ramirez@example.com → False
+   ...
+"""
+
+# 7. Nested List Comprehension - All (name, character) pairs
+name_char_pairs = [(u["name"], c) for u in users for c in u["name"]]
+print("\n7. First 15 (name, character) pairs:")
+print(name_char_pairs[:15])
+"""
+Expected Output:
+[('Aarav Sharma', 'A'), ('Aarav Sharma', 'a'), ('Aarav Sharma', 'r'), ('Aarav Sharma', 'a'),
+ ('Aarav Sharma', 'v'), ('Aarav Sharma', ' '), ('Aarav Sharma', 'S'), ('Aarav Sharma', 'h'),
+ ('Aarav Sharma', 'a'), ('Aarav Sharma', 'r'), ('Aarav Sharma', 'm'), ('Aarav Sharma', 'a'),
+ ('Mia Chen', 'M'), ('Mia Chen', 'i'), ('Mia Chen', 'a')]
+"""
+
+# 8. Backend-style Data Transformation Pipeline
+active_india = [u for u in users if u["active"] and u["country"] == "India"]
+segmented = [{**u, "segment": "High Spender" if u["spent"] > 500 else "Low Spender"} for u in active_india]
+final = sorted(segmented, key=lambda u: u["name"].lower())
+print("\n8. Transformed active Indian users (with segment):")
+for u in final:
+    print(f"   {u['name']:20} | {u['segment']:15} | Age: {u['age']} | Spent: ${u['spent']} | Dept: {u['department']}")
+"""
+Expected Output:
+   Aarav Sharma         | High Spender    | Age: 28 | Spent: $850 | Dept: Engineering
+   Sofia Patel          | High Spender    | Age: 25 | Spent: $550 | Dept: Design
+"""
+
+print("\n" + "#" * 60)
+print("FILE I/O OPERATIONS")
+print("#" * 60)
+
+# 9. Write data to JSON file
+with open('users.json', 'w') as f:
+    json.dump(users, f, indent=4)
+print("\n9. Full user data written to 'users.json' (pretty-printed)")
+"""
+File 'users.json' will contain:
+[
+    {
+        "name": "Aarav Sharma",
+        "age": 28,
+        ...
+    },
+    ...
+]
+"""
+
+# 10. Write data to CSV file
+keys = users[0].keys()
+with open('users.csv', 'w', newline='') as f:
+    writer = csv.DictWriter(f, fieldnames=keys)
+    writer.writeheader()
+    writer.writerows(users)
+print("10. Full user data written to 'users.csv'")
+"""
+File 'users.csv' will look like:
+name,age,country,email,department,spent,active
+Aarav Sharma,28,India,aarav.sharma@example.com,Engineering,850,True
+...
+"""
+
+# 11. Write custom report to TXT file (high spenders)
+with open('high_spenders.txt', 'w') as f:
+    high_spenders = [u for u in users if u["spent"] > 500]
+    f.write("High Spenders Report (> $500)\n")
+    f.write("=" * 40 + "\n")
+    for u in sorted(high_spenders, key=lambda x: x["spent"], reverse=True):
+        f.write(f"{u['name']:25} | ${u['spent']:4} | {u['country']:15}\n")
+print("11. High spenders report written to 'high_spenders.txt'")
+"""
+File 'high_spenders.txt' content:
+High Spenders Report (> $500)
+========================================
+Aarav Sharma              | $850 | India          
+Yuki Tanaka               | $720 | Japan          
+Diego Ramirez             | $680 | Mexico         
+Sofia Patel               | $550 | India          
+"""
+
+# 12. Read back from JSON and verify
+with open('users.json', 'r') as f:
+    loaded_from_json = json.load(f)
+total_from_json = sum(u["spent"] for u in loaded_from_json)
+print(f"\n12. Loaded {len(loaded_from_json)} users from JSON")
+print(f"    Total spent from loaded data: ${total_from_json}")
+"""
+Expected Output:
+12. Loaded 7 users from JSON
+    Total spent from loaded data: $4020
+"""
+
+# 13. Read back from CSV
+with open('users.csv', 'r') as f:
+    reader = csv.DictReader(f)
+    csv_users = list(reader)
+    for u in csv_users:
+        u["spent"] = int(u["spent"])
+        u["active"] = u["active"] == "True"
+print(f"13. Loaded {len(csv_users)} users from CSV (types converted)")
+"""
+Expected Output:
+13. Loaded 7 users from CSV (types converted)
+"""
+
+# 14. Read and display TXT report
+with open('high_spenders.txt', 'r') as f:
+    report_content = f.read()
+print("\n14. Contents of 'high_spenders.txt':")
+print(report_content)
+"""
+Expected Output:
+High Spenders Report (> $500)
+========================================
+Aarav Sharma              | $850 | India          
+Yuki Tanaka               | $720 | Japan          
+Diego Ramirez             | $680 | Mexico         
+Sofia Patel               | $550 | India          
+"""
